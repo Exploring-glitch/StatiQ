@@ -67,8 +67,8 @@ export default function JobAlertsPage() {
     <section className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Job seeker</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-white">Job alerts</h1>
-        <Link to="/jobs" className="rounded-md bg-[#f4f4f5] px-3 py-1.5 text-xs font-semibold text-black hover:bg-neutral-300">
+        <h1 className="text-3xl font-bold text-cream">Job alerts</h1>
+        <Link to="/jobs" className="rounded-md btn-secondary px-3 py-1.5 text-xs font-semibold">
           + New from search →
         </Link>
       </div>
@@ -90,9 +90,9 @@ export default function JobAlertsPage() {
           <div key={a._id || a.id} className="rounded-xl border border-white/10 bg-panel p-4">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="flex items-center gap-2 text-sm font-bold text-white">
+                <p className="flex items-center gap-2 text-sm font-bold text-cream">
                   {a.name}
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${a.isActive ? 'bg-emerald-500/15 text-emerald-400' : 'bg-neutral-500/15 text-neutral-400'}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${a.isActive ? 'bg-accent/15 text-accent' : 'bg-neutral-500/15 text-neutral-400'}`}>
                     {a.isActive ? 'Active' : 'Paused'}
                   </span>
                 </p>
@@ -104,10 +104,10 @@ export default function JobAlertsPage() {
               <span className="shrink-0 text-xs text-neutral-500">{a.frequency}</span>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" onClick={() => nav(toJobsLink(a.query || {}))} className="rounded-md bg-[#f4f4f5] px-3 py-1 text-xs font-semibold text-black hover:bg-neutral-300">
+              <button type="button" onClick={() => nav(toJobsLink(a.query || {}))} className="rounded-md btn-secondary px-3 py-1 text-xs font-semibold">
                 Run now →
               </button>
-              <button type="button" onClick={() => toggle(a)} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white hover:border-accent">
+              <button type="button" onClick={() => toggle(a)} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream hover:border-accent">
                 {a.isActive ? 'Pause' : 'Resume'}
               </button>
               <button type="button" onClick={() => remove(a)} className="rounded-md border border-red-500/30 px-3 py-1 text-xs text-red-400 hover:bg-red-500/10">

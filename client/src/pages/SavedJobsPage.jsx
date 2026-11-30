@@ -68,7 +68,7 @@ export default function SavedJobsPage() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Job seeker</p>
-      <h1 className="mt-2 text-3xl font-bold text-white">Saved jobs</h1>
+      <h1 className="mt-2 text-3xl font-bold text-cream">Saved jobs</h1>
       {loading && <p className="mt-6 text-sm text-neutral-400">Loading…</p>}
       {!loading && error && (
         <div className="mt-6 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
@@ -91,12 +91,12 @@ export default function SavedJobsPage() {
         {items.map((j) => (
           <div key={j.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-panel p-4">
             <div>
-              <p className="text-sm font-bold text-white">{j.role}</p>
+              <p className="text-sm font-bold text-cream">{j.role}</p>
               <p className="text-xs text-neutral-400">{j.company} · {j.location} · {j.salary}</p>
             </div>
             <div className="flex gap-2">
-              <Link to={`/jobs/${j.id}`} className="rounded-md bg-[#f4f4f5] px-3 py-1 text-xs font-semibold text-black hover:bg-neutral-300">View</Link>
-              <button onClick={() => unsave(j.id)} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white hover:border-accent">Remove</button>
+              <Link to={`/jobs/${j.id}`} className="rounded-md btn-secondary px-3 py-1 text-xs font-semibold">View</Link>
+              <button onClick={() => unsave(j.id)} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream hover:border-accent">Remove</button>
             </div>
           </div>
         ))}

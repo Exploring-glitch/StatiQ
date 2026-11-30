@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { timeAgo, useNow } from '../lib/time';
 
-const STAGE = { applied: 'text-neutral-400', reviewing: 'text-yellow-400', interview: 'text-accent', offer: 'text-emerald-400', rejected: 'text-red-400' };
+const STAGE = { applied: 'text-neutral-400', reviewing: 'text-yellow-400', interview: 'text-accent', offer: 'text-accent', rejected: 'text-red-400' };
 
 export default function MyApplicationsPage() {
   const now = useNow();
@@ -25,7 +25,7 @@ export default function MyApplicationsPage() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Job seeker</p>
-      <h1 className="mt-2 text-3xl font-bold text-white">My applications</h1>
+      <h1 className="mt-2 text-3xl font-bold text-cream">My applications</h1>
       {loading && <p className="mt-6 text-sm text-neutral-400">Loading…</p>}
       {error && (
         <div className="mt-6 flex items-center gap-2 rounded-md bg-red-500/10 p-3 text-sm text-red-400">
@@ -43,7 +43,7 @@ export default function MyApplicationsPage() {
           <div key={a._id} className="rounded-xl border border-white/10 bg-panel p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-bold text-white">{a.job?.title}</p>
+                <p className="text-sm font-bold text-cream">{a.job?.title}</p>
                 <p className="text-xs text-neutral-400">
                   {a.job?.company} · {a.job?.location}
                   {a.createdAt ? ` · ${timeAgo(a.createdAt, 'Applied', now).toLowerCase()}` : ''}

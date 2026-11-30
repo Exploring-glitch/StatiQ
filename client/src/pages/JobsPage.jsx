@@ -185,7 +185,7 @@ export default function JobsPage() {
 
   const chipOn = 'rounded-full border border-accent bg-accent/15 px-3 py-1 text-xs font-medium text-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-accent';
   const chipOff = 'rounded-full border border-white/15 px-3 py-1 text-xs text-neutral-300 hover:border-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-accent';
-  const select = 'rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-white outline-none focus:border-accent/60';
+  const select = 'rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-cream outline-none focus:border-accent/60';
 
   // External picks only clutter filtered/paginated browsing — show on clean page 1.
   const hasSearch = Boolean((params.get('q') || '').trim() || (params.get('location') || '').trim());
@@ -219,7 +219,7 @@ export default function JobsPage() {
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">
         {isEmployer ? 'Live listings preview' : 'Startup jobs'}
       </p>
-      <h1 className="mt-2 text-3xl font-bold text-white">
+      <h1 className="mt-2 text-3xl font-bold text-cream">
         {isEmployer ? 'How your roles appear to seekers' : 'Browse startup roles'}
       </h1>
 
@@ -227,13 +227,13 @@ export default function JobsPage() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="w-full rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60"
+          className="w-full rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-cream placeholder:text-neutral-500 outline-none focus:border-accent/60"
           placeholder="Search role, company, skill, or tag..."
         />
         <input
           value={location}
           onChange={(e) => setLocation(e.target.value)}
-          className="w-full rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60 sm:max-w-56"
+          className="w-full rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-cream placeholder:text-neutral-500 outline-none focus:border-accent/60 sm:max-w-56"
           placeholder="Location..."
         />
         <button
@@ -241,14 +241,14 @@ export default function JobsPage() {
           onClick={() => setShowFilters(!showFilters)}
           aria-expanded={showFilters}
           title={showFilters ? 'Hide filter options' : 'Show filter options'}
-          className={`flex shrink-0 items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors ${showFilters || activeCount ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 bg-panel text-white hover:border-accent hover:text-accent'}`}
+          className={`flex shrink-0 items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors ${showFilters || activeCount ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 bg-panel text-cream hover:border-accent hover:text-accent'}`}
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3z" />
           </svg>
           <span>{showFilters ? 'Hide filters' : 'Show filters'}</span>
           {activeCount > 0 && (
-            <span className="rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">
+            <span className="rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-bold leading-none text-ink">
               {activeCount}
             </span>
           )}
@@ -317,7 +317,7 @@ export default function JobsPage() {
       {companies.length > 0 && (
         <div className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-white">Companies matching “{(params.get('q') || '').trim()}”</h2>
+            <h2 className="text-lg font-bold text-cream">Companies matching “{(params.get('q') || '').trim()}”</h2>
             <a href="/companies" className="text-xs text-accent hover:underline">Browse all →</a>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -330,14 +330,14 @@ export default function JobsPage() {
 
       <div className="mt-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-white">Fresh openings</h2>
+          <h2 className="text-lg font-bold text-cream">Fresh openings</h2>
           <span className="text-xs text-neutral-500">Posted directly by startups hiring now</span>
         </div>
         <p className="mt-1 text-xs text-neutral-500">
           {loading ? 'Loading…' : `${total} role${total === 1 ? '' : 's'} found${pages > 1 ? ` · Page ${page} of ${pages}` : ''}`} ·{' '}
           <span className={live ? 'text-accent' : 'text-neutral-500'}>{live ? '● Updated just now' : '○ Curated picks for you'}</span>
           {!loading && offline && (
-            <button type="button" onClick={() => setRetryKey((k) => k + 1)} className="ml-2 rounded border border-white/15 px-2 py-0.5 text-[11px] text-white hover:border-accent hover:text-accent">
+            <button type="button" onClick={() => setRetryKey((k) => k + 1)} className="ml-2 rounded border border-white/15 px-2 py-0.5 text-[11px] text-cream hover:border-accent hover:text-accent">
               Refresh
             </button>
           )}
@@ -359,7 +359,7 @@ export default function JobsPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => goPage(page - 1)}
-              className="rounded-md border border-white/15 px-4 py-2 text-sm text-white transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-white/15 disabled:hover:text-white"
+              className="rounded-md border border-white/15 px-4 py-2 text-sm text-cream transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-white/15 disabled:hover:text-accent"
             >
               ← Prev
             </button>
@@ -370,7 +370,7 @@ export default function JobsPage() {
               type="button"
               disabled={page >= pages}
               onClick={() => goPage(page + 1)}
-              className="rounded-md border border-white/15 px-4 py-2 text-sm text-white transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-white/15 disabled:hover:text-white"
+              className="rounded-md border border-white/15 px-4 py-2 text-sm text-cream transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-white/15 disabled:hover:text-accent"
             >
               Next →
             </button>
@@ -381,7 +381,7 @@ export default function JobsPage() {
       {showRecommended && (
       <div className="mt-10">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-white">Recommended jobs</h2>
+          <h2 className="text-lg font-bold text-cream">Recommended jobs</h2>
           <span className="text-xs text-neutral-500">External listings · apply on the company site</span>
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -399,7 +399,7 @@ export default function JobsPage() {
                   {r.company.charAt(0)}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-white">{r.company}</p>
+                  <p className="truncate text-sm font-bold text-cream">{r.company}</p>
                   <p className="truncate text-xs text-neutral-400">{r.role}</p>
                 </div>
                 <span className="ml-auto shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">★ Recommended</span>

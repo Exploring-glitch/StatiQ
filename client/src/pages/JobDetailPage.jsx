@@ -165,7 +165,7 @@ export default function JobDetailPage() {
   if (missing) {
     return (
       <section className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-white">Role not found</h1>
+        <h1 className="text-2xl font-bold text-cream">Role not found</h1>
         <Link to="/jobs" className="mt-4 inline-block text-sm text-accent">← Back to jobs</Link>
       </section>
     );
@@ -182,7 +182,7 @@ export default function JobDetailPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
-      <Link to={isEmployer ? '/jobs/manage' : '/jobs'} className="text-sm text-neutral-400 hover:text-white">
+      <Link to={isEmployer ? '/jobs/manage' : '/jobs'} className="text-sm text-neutral-400 hover:text-accent">
         {isEmployer ? '← All jobs (manage)' : '← All jobs'}
       </Link>
       {isEmployer && (
@@ -196,8 +196,8 @@ export default function JobDetailPage() {
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <div className="rounded-xl border border-white/10 bg-panel p-6 lg:col-span-2">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-bold text-white">{job.role}</p>
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${job.status === 'Closed' ? 'bg-red-500/15 text-red-400' : job.status === 'Draft' ? 'bg-amber-500/15 text-amber-400' : 'bg-emerald-500/15 text-emerald-400'}`}>
+            <p className="text-sm font-bold text-cream">{job.role}</p>
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${job.status === 'Closed' ? 'bg-red-500/15 text-red-400' : job.status === 'Draft' ? 'bg-amber-500/15 text-amber-400' : 'bg-accent/15 text-accent'}`}>
               {job.status}
             </span>
           </div>
@@ -229,47 +229,47 @@ export default function JobDetailPage() {
               <span key={t} className="rounded-full border border-white/10 bg-panel2 px-2 py-0.5 text-xs text-neutral-300">{t}</span>
             ))}
           </div>
-          <h2 className="mt-6 text-sm font-bold text-white">About the role</h2>
+          <h2 className="mt-6 text-sm font-bold text-cream">About the role</h2>
           <p className="mt-2 whitespace-pre-wrap text-sm text-neutral-400">{job.description || 'No description yet.'}</p>
           {job.responsibilities.length > 0 && (
             <>
-              <h2 className="mt-6 text-sm font-bold text-white">What you&apos;ll do</h2>
+              <h2 className="mt-6 text-sm font-bold text-cream">What you&apos;ll do</h2>
               <JobBullets items={job.responsibilities} />
             </>
           )}
           {(job.requirements?.length > 0) && (
             <>
-              <h2 className="mt-6 text-sm font-bold text-white">Requirements</h2>
+              <h2 className="mt-6 text-sm font-bold text-cream">Requirements</h2>
               <JobBullets items={job.requirements} />
             </>
           )}
           {(job.niceToHaves?.length > 0) && (
             <>
-              <h2 className="mt-6 text-sm font-bold text-white">Nice to haves</h2>
+              <h2 className="mt-6 text-sm font-bold text-cream">Nice to haves</h2>
               <JobBullets items={job.niceToHaves} />
             </>
           )}
           {(job.benefits?.length > 0) && (
             <>
-              <h2 className="mt-6 text-sm font-bold text-white">Benefits</h2>
+              <h2 className="mt-6 text-sm font-bold text-cream">Benefits</h2>
               <JobBullets items={job.benefits} />
             </>
           )}
           {(job.interviewProcess?.length > 0) && (
             <>
-              <h2 className="mt-6 text-sm font-bold text-white">Interview process</h2>
+              <h2 className="mt-6 text-sm font-bold text-cream">Interview process</h2>
               <JobBullets items={job.interviewProcess} ordered />
             </>
           )}
         </div>
         <aside className="h-fit rounded-xl border border-white/10 bg-panel p-6">
           <CompanyLogo logoUrl={job.logoUrl} name={job.company} className="h-12 w-12 rounded-md text-xl" />
-          <p className="mt-3 text-sm font-bold text-white">{job.company}</p>
+          <p className="mt-3 text-sm font-bold text-cream">{job.company}</p>
           <p className="text-xs text-neutral-400">{job.tagline}</p>
           <p className="mt-2 text-xs text-neutral-500">{job.note}</p>
           <Link
             to={`/companies/${encodeURIComponent(job.companySlug || String(job.company || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'))}`}
-            className="mt-3 block rounded-md border border-white/15 px-4 py-2 text-center text-sm text-white hover:border-accent"
+            className="mt-3 block rounded-md border border-white/15 px-4 py-2 text-center text-sm text-cream hover:border-accent"
           >
             View company profile →
           </Link>
@@ -277,20 +277,20 @@ export default function JobDetailPage() {
             <div className="mt-4 space-y-2">
               <Link
                 to={`/jobs/${id}/applicants`}
-                className="block w-full rounded-md bg-[#f4f4f5] px-4 py-2 text-center text-sm font-semibold text-black hover:bg-neutral-300"
+                className="block w-full rounded-md btn-secondary px-4 py-2 text-center text-sm font-semibold"
               >
                 View applicants →
               </Link>
               <Link
                 to={`/post-job?edit=${id}`}
-                className="block w-full rounded-md border border-white/15 px-4 py-2 text-center text-sm text-white hover:border-accent"
+                className="block w-full rounded-md border border-white/15 px-4 py-2 text-center text-sm text-cream hover:border-accent"
               >
                 Edit role
               </Link>
               <div className="flex gap-2">
                 <button
                   onClick={toggleStatus} disabled={managing}
-                  className="flex-1 rounded-md border border-white/15 px-4 py-2 text-sm text-white hover:border-accent disabled:opacity-60"
+                  className="flex-1 rounded-md border border-white/15 px-4 py-2 text-sm text-cream hover:border-accent disabled:opacity-60"
                 >
                   {managing ? 'Updating…' : job.status === 'Closed' ? 'Reopen role' : job.status === 'Draft' ? 'Publish role' : 'Close role'}
                 </button>
@@ -303,7 +303,7 @@ export default function JobDetailPage() {
               </div>
               <Link
                 to="/jobs/manage"
-                className="block w-full rounded-md border border-white/15 px-4 py-2 text-center text-sm text-white hover:border-accent"
+                className="block w-full rounded-md border border-white/15 px-4 py-2 text-center text-sm text-cream hover:border-accent"
               >
                 Back to Jobs
               </Link>
@@ -317,7 +317,7 @@ export default function JobDetailPage() {
             </div>
           ) : isInactive ? (
             <div className="mt-4 rounded-md border border-white/10 bg-panel2 p-3">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-cream">
                 {isClosed ? 'Applications closed' : isDraft ? 'Not published yet' : 'Application deadline passed'}
               </p>
               <p className="mt-1 text-xs text-neutral-400">
@@ -328,14 +328,14 @@ export default function JobDetailPage() {
               <div className="mt-3 flex gap-2">
                 <button
                   onClick={() => setSaved(toggleSaved(job.id))}
-                  className={`flex-1 rounded-md border px-4 py-2 text-sm ${saved ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 text-white hover:border-accent'}`}
+                  className={`flex-1 rounded-md border px-4 py-2 text-sm ${saved ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 text-cream hover:border-accent'}`}
                 >
                   {saved ? 'Saved ✓' : 'Save'}
                 </button>
                 <button
                   onClick={share}
                   title="Copy link to this role"
-                  className="flex-1 rounded-md border border-white/15 px-4 py-2 text-sm text-white hover:border-accent"
+                  className="flex-1 rounded-md border border-white/15 px-4 py-2 text-sm text-cream hover:border-accent"
                 >
                   {copied ? 'Copied ✓' : 'Share'}
                 </button>
@@ -345,21 +345,21 @@ export default function JobDetailPage() {
             <div className="mt-4 space-y-2">
               <button
                 onClick={apply} disabled={busy}
-                className="w-full rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-semibold text-black hover:bg-neutral-300 disabled:opacity-60"
+                className="w-full rounded-md btn-gold px-4 py-2 text-sm font-semibold disabled:opacity-60"
               >
                 {busy ? 'Applying…' : user ? 'Apply now' : 'Log in to apply'}
               </button>
               <div className="flex gap-2">
                 <button
                   onClick={() => setSaved(toggleSaved(job.id))}
-                  className={`flex-1 rounded-md border px-4 py-2 text-sm ${saved ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 text-white hover:border-accent'}`}
+                  className={`flex-1 rounded-md border px-4 py-2 text-sm ${saved ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 text-cream hover:border-accent'}`}
                 >
                   {saved ? 'Saved ✓' : 'Save'}
                 </button>
                 <button
                   onClick={share}
                   title="Copy link to this role"
-                  className="flex-1 rounded-md border border-white/15 px-4 py-2 text-sm text-white hover:border-accent"
+                  className="flex-1 rounded-md border border-white/15 px-4 py-2 text-sm text-cream hover:border-accent"
                 >
                   {copied ? 'Copied ✓' : 'Share'}
                 </button>
@@ -371,7 +371,7 @@ export default function JobDetailPage() {
       </div>
       {similar.length > 0 && (
         <div className="mt-10">
-          <h2 className="text-lg font-bold text-white">Similar roles</h2>
+          <h2 className="text-lg font-bold text-cream">Similar roles</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {similar.map((j) => (
               <JobCard key={j.id} job={j} />
