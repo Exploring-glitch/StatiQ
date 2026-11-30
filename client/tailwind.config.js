@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: '#F5F1E8',
+        cream: '#F5F1E8',
         surface: '#121212',
         card: '#151515',
         ink: '#070808',
