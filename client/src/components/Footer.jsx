@@ -80,7 +80,7 @@ const browse = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0E1114]">
+    <footer className="border-t border-white/10 bg-panel">
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid gap-8 md:grid-cols-5">
           <div>
@@ -92,7 +92,7 @@ export default function Footer() {
               <p className="text-sm font-bold text-white">{c.h}</p>
               <ul className="mt-3 space-y-2">
                 {c.links.map((l) => (
-                  <li key={l.label}><Link to={l.to} className="text-xs text-neutral-400 hover:text-white">{l.label}</Link></li>
+                  <li key={l.label}><Link to={l.to} className="text-xs text-neutral-400 hover:text-accent">{l.label}</Link></li>
                 ))}
               </ul>
             </div>
@@ -104,7 +104,7 @@ export default function Footer() {
               <p className="text-xs font-bold uppercase tracking-wide text-neutral-400">{b.h}</p>
               <ul className="mt-2 space-y-1.5">
                 {b.links.map((l) => (
-                  <li key={l.label}><Link to={l.to} className="text-xs text-neutral-500 hover:text-white">{l.label}</Link></li>
+                  <li key={l.label}><Link to={l.to} className="text-xs text-neutral-500 hover:text-accent">{l.label}</Link></li>
                 ))}
               </ul>
             </div>
