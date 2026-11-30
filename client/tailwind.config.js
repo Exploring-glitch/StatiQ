@@ -5,14 +5,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: '#FFFFFF',
-        surface: '#F4F4F2',
-        card: '#FFFFFF',
-        ink: '#0B0D10',
-        panel: '#14171C',
-        panel2: '#1C2027',
-        accent: '#6366F1',
-        accentHover: '#4F46E5',
+        base: '#F5F1E8',
+        surface: '#121212',
+        card: '#151515',
+        ink: '#070808',
+        panel: '#101111',
+        panel2: '#1A1A18',
+        accent: '#C9A961',
+        accentHover: '#D9BE7F',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
