@@ -7,8 +7,11 @@ export default function Hero() {
         Interview booked · just now &nbsp;·&nbsp; Chime · 38 applicants
       </p>
       <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white md:text-5xl">
-        Where great companies meet great people.
+        Find your next teammate, not just another résumé.
       </h1>
+      <p className="mx-auto mt-3 max-w-2xl text-sm font-semibold text-accent">
+        Built for the way startups actually hire.
+      </p>
       <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
         The AI recruiting platform for startups. Post jobs free, deploy AI sourcing
         agents, or hire with a dedicated recruiter.
