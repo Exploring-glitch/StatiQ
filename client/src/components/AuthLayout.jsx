@@ -22,21 +22,21 @@ export default function AuthLayout() {
       <header className="sticky top-0 z-10 border-b border-white/10 bg-ink/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link to="/" className="flex items-center gap-2.5" aria-label="StatiQ home">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accentHover text-sm font-extrabold text-white shadow-lg shadow-accent/25">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accentHover text-sm font-extrabold text-ink shadow-lg shadow-black/40">
               Q
             </span>
-            <span className="text-lg font-extrabold tracking-tight text-white">
+            <span className="text-lg font-extrabold tracking-tight text-cream">
               Stati<span className="text-accent">Q</span>
             </span>
           </Link>
           <div className="flex items-center gap-3">
             <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-panel px-3 py-1 text-[11px] font-medium text-neutral-400 sm:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               Secure sign-in
             </span>
             <Link
               to="/"
-              className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-neutral-300 transition hover:border-accent hover:text-white"
+              className="rounded-md border border-accent/30 px-3 py-1.5 text-sm text-neutral-300 transition hover:border-accent hover:text-accent"
             >
               ← Back to home
             </Link>
