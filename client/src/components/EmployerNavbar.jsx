@@ -8,7 +8,7 @@ const sideLink = ({ isActive }) =>
   `flex items-center justify-between rounded-lg px-3 py-2 text-sm transition ${
     isActive
       ? 'bg-accent/15 font-semibold text-accent'
-      : 'text-neutral-400 hover:bg-white/5 hover:text-white'
+      : 'text-neutral-400 hover:bg-accent/10 hover:text-accent'
   }`;
 
 const sideLogoutLink = ({ isActive }) =>
@@ -52,9 +52,9 @@ export default function EmployerNavbar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-white/10 bg-[#0E1116] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-white/10 bg-panel lg:flex">
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
-          <Link to="/dashboard" className="text-xl font-extrabold tracking-tight text-white">
+          <Link to="/dashboard" className="text-xl font-extrabold tracking-tight text-cream">
             Stati<span className="text-accent">Q</span>
           </Link>
           <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
@@ -67,12 +67,12 @@ export default function EmployerNavbar() {
           {logoSrc ? (
             <img src={logoSrc} alt={`${displayName} logo`} className="h-10 w-10 shrink-0 rounded-lg border border-white/10 object-cover" />
           ) : (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-extrabold text-white">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-extrabold text-ink">
               {initials}
             </span>
           )}
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-white">{displayName}</p>
+            <p className="truncate text-sm font-bold text-cream">{displayName}</p>
             <p className="truncate text-xs text-neutral-500">{user?.name || ''} · Owner</p>
           </div>
         </div>
@@ -96,29 +96,29 @@ export default function EmployerNavbar() {
         <div className="border-t border-white/10 p-3">
           <Link
             to="/post-job"
-            className="block rounded-lg bg-[#f4f4f5] px-3 py-2 text-center text-sm font-semibold text-black hover:bg-neutral-300"
+            className="block rounded-lg btn-secondary px-3 py-2 text-center text-sm font-semibold"
           >
             + New role
           </Link>
           <div className="mt-2 flex items-center justify-between px-1">
             <span className="max-w-28 truncate text-xs text-neutral-500">{user?.email}</span>
-            <Link to="/profile" className="text-xs text-neutral-400 hover:text-white">Profile</Link>
-            <Link to="/logout" className="text-xs text-neutral-400 hover:text-white">Log out</Link>
+            <Link to="/profile" className="text-xs text-neutral-400 hover:text-accent">Profile</Link>
+            <Link to="/logout" className="text-xs text-neutral-400 hover:text-accent">Log out</Link>
           </div>
         </div>
       </aside>
 
       {/* Mobile / tablet topbar */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0E1116]/95 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/95 backdrop-blur lg:hidden">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Link to="/dashboard" className="text-xl font-extrabold tracking-tight text-white">
+          <Link to="/dashboard" className="text-xl font-extrabold tracking-tight text-cream">
             Stati<span className="text-accent">Q</span>
             <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 align-middle text-[11px] font-semibold text-accent">Hiring</span>
           </Link>
           <div className="flex items-center gap-2">
             <NotificationBell compact />
             <button
-              className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-white"
+              className="rounded-md border border-accent/30 px-3 py-1.5 text-sm text-neutral-200"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
             >
@@ -132,12 +132,12 @@ export default function EmployerNavbar() {
               {logoSrc ? (
                 <img src={logoSrc} alt={`${displayName} logo`} className="h-8 w-8 rounded-lg border border-white/10 object-cover" />
               ) : (
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-ink">
                   {initials}
                 </span>
               )}
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-white">{displayName}</p>
+                <p className="truncate text-sm font-bold text-cream">{displayName}</p>
                 <p className="truncate text-xs text-neutral-500">{user?.name || ''} · Owner</p>
               </div>
             </div>
