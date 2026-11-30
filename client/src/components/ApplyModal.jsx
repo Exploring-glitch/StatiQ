@@ -26,10 +26,10 @@ export default function ApplyModal({ company, role, busy, error, onClose, onSubm
         aria-modal="true"
         aria-labelledby="apply-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-xl border border-white/10 bg-panel p-6 shadow-2xl"
+        className="w-full max-w-lg rounded-xl border border-accent/20 bg-panel p-6 shadow-2xl"
       >
         <p className="text-xs font-semibold uppercase tracking-wide text-accent">Apply</p>
-        <h2 id="apply-title" className="mt-1 text-lg font-bold text-white">
+        <h2 id="apply-title" className="mt-1 text-lg font-bold text-cream">
           Why do you want to join {company || 'this company'}?
         </h2>
         <p className="mt-1 text-xs text-neutral-400">
@@ -44,7 +44,7 @@ export default function ApplyModal({ company, role, busy, error, onClose, onSubm
           className="mt-3 w-full resize-y rounded-md border border-white/10 bg-panel2 px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60"
         />
         <div className="mt-1 flex items-center justify-between text-xs">
-          <span className={valid ? 'text-emerald-400' : 'text-neutral-500'}>
+          <span className={valid ? 'text-accent' : 'text-neutral-500'}>
             {len}/{WHY_MAX}{valid ? ' ✓' : ` · ${WHY_MIN - len} more to go`}
           </span>
         </div>
@@ -53,7 +53,7 @@ export default function ApplyModal({ company, role, busy, error, onClose, onSubm
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-md border border-white/15 px-4 py-2 text-sm text-white hover:border-accent"
+            className="flex-1 rounded-md border border-accent/30 px-4 py-2 text-sm text-neutral-200 hover:border-accent hover:text-accent"
           >
             Cancel
           </button>
@@ -61,7 +61,7 @@ export default function ApplyModal({ company, role, busy, error, onClose, onSubm
             type="button"
             disabled={!valid || busy}
             onClick={() => onSubmit(note.trim())}
-            className="flex-1 rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-semibold text-black hover:bg-neutral-300 disabled:opacity-50"
+            className="flex-1 rounded-md btn-gold px-4 py-2 text-sm font-semibold disabled:opacity-50"
           >
             {busy ? 'Sending…' : 'Send application →'}
           </button>
