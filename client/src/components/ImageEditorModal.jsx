@@ -186,8 +186,8 @@ export default function ImageEditorModal({
     }
   }, [img, brightness, contrast, saturate, grayscale, pos, rotation, flipH, flipV, zoom, fileName, outputSize, boxSize, onSave]);
 
-  const slider = 'w-full accent-[#6366F1]';
-  const btn = 'rounded-md border border-white/15 px-2.5 py-1.5 text-xs text-white hover:border-accent disabled:opacity-50';
+  const slider = 'w-full accent-accent';
+  const btn = 'rounded-md border border-accent/25 px-2.5 py-1.5 text-xs text-neutral-200 hover:border-accent hover:text-accent disabled:opacity-50';
   const btnActive = 'rounded-md border border-accent bg-accent/15 px-2.5 py-1.5 text-xs font-semibold text-accent hover:opacity-90';
 
   // Fitted display size so export math matches the preview exactly.
@@ -212,10 +212,10 @@ export default function ImageEditorModal({
       <div className="w-full max-w-lg rounded-xl border border-white/10 bg-panel p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-white">{title}</h2>
+            <h2 className="text-base font-bold text-cream">{title}</h2>
             <p className="mt-0.5 text-xs text-neutral-500">Drag to crop · scroll or slide to zoom · rotate, flip & fix lighting</p>
           </div>
-          <button type="button" onClick={onCancel} aria-label="Close editor" className="rounded-md border border-white/15 px-2 py-1 text-sm text-neutral-300 hover:border-accent hover:text-white">
+          <button type="button" onClick={onCancel} aria-label="Close editor" className="rounded-md border border-accent/25 px-2 py-1 text-sm text-neutral-300 hover:border-accent hover:text-accent">
             ✕
           </button>
         </div>
@@ -338,14 +338,14 @@ export default function ImageEditorModal({
         </details>
 
         <div className="mt-4 flex items-center justify-end gap-2">
-          <button type="button" onClick={onCancel} className="rounded-md border border-white/15 px-4 py-2 text-sm text-neutral-300 hover:border-accent hover:text-white">
+          <button type="button" onClick={onCancel} className="rounded-md border border-accent/25 px-4 py-2 text-sm text-neutral-300 hover:border-accent hover:text-accent">
             Cancel
           </button>
           <button
             type="button"
             onClick={handleSave}
             disabled={!img || !!loadError || saving}
-            className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accentHover disabled:opacity-60"
+            className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-ink hover:bg-accentHover disabled:opacity-60"
           >
             {saving ? 'Saving…' : 'Save photo'}
           </button>
