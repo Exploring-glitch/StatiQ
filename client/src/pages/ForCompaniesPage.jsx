@@ -17,7 +17,7 @@ export default function ForCompaniesPage() {
           Post free, source with AI, or let a dedicated recruiter run the search for you.
         </p>
         <div className="mt-4 flex gap-3">
-          <Link to="/signup/hire" className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-700">
+          <Link to="/signup/hire" className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-semibold text-cream hover:bg-neutral-700">
             Start hiring →
           </Link>
           <Link to="/jobs" className="rounded-md border border-neutral-300 px-4 py-2 text-sm text-neutral-900">
@@ -30,7 +30,7 @@ export default function ForCompaniesPage() {
         <h2 className="text-xl font-bold text-neutral-900">Simple pricing (UI preview)</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {tiers.map((t) => (
-            <div key={t.name} className="rounded-xl border border-neutral-200 bg-[#F4F4F2] p-6">
+            <div key={t.name} className="rounded-xl border border-white/10 bg-panel p-6">
               <p className="text-sm font-bold text-neutral-900">{t.name}</p>
               <p className="mt-1 text-2xl font-extrabold text-accent">{t.price}</p>
               <p className="mt-2 text-sm text-neutral-500">{t.desc}</p>

@@ -17,7 +17,7 @@ export default function ForSeekersPage() {
         Join 10M+ candidates who want startup roles. Free forever for seekers.
       </p>
       <div className="mt-4 flex gap-3">
-        <Link to="/signup/job" className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-700">
+        <Link to="/signup/job" className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-semibold text-cream hover:bg-neutral-700">
           Sign up for free →
         </Link>
         <Link to="/jobs" className="rounded-md border border-neutral-300 px-4 py-2 text-sm text-neutral-900">
@@ -26,7 +26,7 @@ export default function ForSeekersPage() {
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {steps.map((s) => (
-          <div key={s.n} className="rounded-xl border border-neutral-200 bg-[#F4F4F2] p-6">
+          <div key={s.n} className="rounded-xl border border-white/10 bg-panel p-6">
             <p className="text-xs font-bold text-accent">{s.n}</p>
             <p className="mt-1 text-sm font-bold text-neutral-900">{s.t}</p>
             <p className="mt-1 text-sm text-neutral-500">{s.d}</p>

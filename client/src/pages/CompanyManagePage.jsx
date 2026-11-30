@@ -7,7 +7,7 @@ import { useToast } from '../components/Toast';
 import ImageEditorModal from '../components/ImageEditorModal';
 import RichTextEditor from '../components/RichTextEditor';
 
-const input = 'w-full rounded-lg border border-white/10 bg-panel2 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 outline-none transition focus:border-accent/70 focus:ring-2 focus:ring-accent/20';
+const input = 'w-full rounded-lg border border-white/10 bg-panel2 px-3.5 py-2.5 text-sm text-cream placeholder:text-neutral-500 outline-none transition focus:border-accent/70 focus:ring-2 focus:ring-accent/20';
 const label = 'mb-1.5 block text-xs font-semibold text-neutral-300';
 const card = 'rounded-xl border border-white/10 bg-panel p-5 sm:p-6';
 
@@ -61,12 +61,12 @@ function SecHead({ title, sub, isEditing, busy, onEdit, onCancel, onSave, saveLa
               <button type="button" onClick={onCancel} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-neutral-300 hover:border-accent">
                 Cancel
               </button>
-              <button type="button" onClick={onSave} disabled={busy} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accentHover disabled:opacity-60">
+              <button type="button" onClick={onSave} disabled={busy} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accentHover disabled:opacity-60">
                 {busy ? 'Saving…' : (saveLabel || 'Save')}
               </button>
             </>
           ) : (
-            <button type="button" onClick={onEdit} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent">
+            <button type="button" onClick={onEdit} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent">
               Edit
             </button>
           )}
@@ -145,7 +145,7 @@ function PersonPhotoField({ id, value, onChange, uploading, onUpload, onRemove }
             <img src={preview} alt="Person preview" className="h-11 w-11 rounded-full border border-white/10 object-cover" />
           ) : null}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-white">{isUpload ? value.split('/').pop() : value}</p>
+            <p className="truncate text-sm font-medium text-cream">{isUpload ? value.split('/').pop() : value}</p>
             <p className="truncate text-[11px] text-neutral-500">{isUpload ? 'Uploaded image' : 'External link'}</p>
           </div>
           <button
@@ -161,7 +161,7 @@ function PersonPhotoField({ id, value, onChange, uploading, onUpload, onRemove }
             type="button"
             disabled={uploading}
             onClick={() => inputRef.current?.click()}
-            className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent disabled:opacity-60"
+            className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent disabled:opacity-60"
           >
             {uploading ? 'Uploading…' : 'Replace'}
           </button>
@@ -185,7 +185,7 @@ function PersonPhotoField({ id, value, onChange, uploading, onUpload, onRemove }
         </button>
       )}
       <details className="mt-2">
-        <summary className="cursor-pointer text-xs text-neutral-500 hover:text-white">
+        <summary className="cursor-pointer text-xs text-neutral-500 hover:text-accent">
           …or paste a photo link instead
         </summary>
         <input
@@ -476,18 +476,18 @@ export default function CompanyManagePage() {
     <section className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Employer · Company profile</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold tracking-tight text-white">Manage company</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight text-cream">Manage company</h1>
         <div className="flex flex-wrap items-center gap-2">
           {!allEditing && (
             <button
               type="button" onClick={editAll}
-              className="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accentHover"
+              className="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accentHover"
             >
               Edit
             </button>
           )}
           {slug && (
-            <Link to={`/companies/${encodeURIComponent(slug)}`} className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-white hover:border-accent">
+            <Link to={`/companies/${encodeURIComponent(slug)}`} className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-cream hover:border-accent">
               View public profile →
             </Link>
           )}
@@ -513,7 +513,7 @@ export default function CompanyManagePage() {
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
-                  className="rounded-md bg-accent px-3 py-2 text-xs font-semibold text-white hover:bg-accentHover disabled:opacity-60"
+                  className="rounded-md bg-accent px-3 py-2 text-xs font-semibold text-ink hover:bg-accentHover disabled:opacity-60"
                 >
                   {uploading ? 'Uploading…' : 'Upload logo'}
                 </button>
@@ -530,7 +530,7 @@ export default function CompanyManagePage() {
                 <input
                   value={form.logoUrl} onChange={(e) => set('logoUrl', e.target.value)}
                   placeholder="…or paste logo image URL" aria-label="Logo image URL"
-                  className="min-w-56 flex-1 rounded-md border border-white/10 bg-panel2 px-3 py-2 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-accent/60"
+                  className="min-w-56 flex-1 rounded-md border border-white/10 bg-panel2 px-3 py-2 text-xs text-cream placeholder:text-neutral-500 outline-none focus:border-accent/60"
                 />
               </div>
             </div>
@@ -607,7 +607,7 @@ export default function CompanyManagePage() {
                 </span>
               )}
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-white">{form.name || '—'}</p>
+                <p className="truncate text-sm font-bold text-cream">{form.name || '—'}</p>
                 {form.tagline && <p className="truncate text-xs text-neutral-400">{form.tagline}</p>}
               </div>
             </div>
@@ -701,7 +701,7 @@ export default function CompanyManagePage() {
               <div className="mb-3 flex items-center gap-3">
                 <img src={fileUrl(form.founder.photoUrl)} alt={form.founder.name || 'Founder'} className="h-12 w-12 rounded-full border border-white/10 object-cover" />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-white">{form.founder.name || '—'}</p>
+                  <p className="truncate text-sm font-bold text-cream">{form.founder.name || '—'}</p>
                   {form.founder.title && <p className="truncate text-xs text-neutral-400">{form.founder.title}</p>}
                 </div>
               </div>
@@ -727,19 +727,19 @@ export default function CompanyManagePage() {
                 <button
                   type="button"
                   onClick={() => set('team', [...form.team, { ...blankPerson }])}
-                  className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent"
+                  className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent"
                 >
                   + Add member
                 </button>
                 <button type="button" onClick={() => cancelEdit('team')} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-neutral-300 hover:border-accent">
                   Cancel
                 </button>
-                <button type="button" onClick={() => saveSection('team')} disabled={secBusy === 'team'} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accentHover disabled:opacity-60">
+                <button type="button" onClick={() => saveSection('team')} disabled={secBusy === 'team'} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accentHover disabled:opacity-60">
                   {secBusy === 'team' ? 'Saving…' : 'Save team'}
                 </button>
               </>
             ) : (
-              <button type="button" onClick={() => startEdit('team')} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent">
+              <button type="button" onClick={() => startEdit('team')} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent">
                 Edit
               </button>
             )}
@@ -796,7 +796,7 @@ export default function CompanyManagePage() {
                         </span>
                       )}
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-white">
+                        <p className="truncate text-sm font-semibold text-cream">
                           {[m.name, m.title].filter(Boolean).join(' · ') || `Member ${i + 1}`}
                         </p>
                         {m.photoUrl && <p className="truncate text-[11px] text-neutral-500">{m.photoUrl}</p>}
@@ -858,7 +858,7 @@ export default function CompanyManagePage() {
                   <button
                     type="button"
                     onClick={() => { const v = form.newValue.trim(); if (v) set('culture', { ...form.culture, values: [...form.culture.values, v] }); set('newValue', ''); }}
-                    className="shrink-0 rounded-md border border-white/15 px-3 text-sm text-white hover:border-accent"
+                    className="shrink-0 rounded-md border border-white/15 px-3 text-sm text-cream hover:border-accent"
                   >
                     Add
                   </button>
@@ -879,7 +879,7 @@ export default function CompanyManagePage() {
                   <button
                     type="button"
                     onClick={() => { const v = form.newBenefit.trim(); if (v) set('culture', { ...form.culture, benefits: [...form.culture.benefits, v] }); set('newBenefit', ''); }}
-                    className="shrink-0 rounded-md border border-white/15 px-3 text-sm text-white hover:border-accent"
+                    className="shrink-0 rounded-md border border-white/15 px-3 text-sm text-cream hover:border-accent"
                   >
                     Add
                   </button>

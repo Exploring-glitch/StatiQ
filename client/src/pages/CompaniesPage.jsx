@@ -46,7 +46,7 @@ export default function CompaniesPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">For job seekers</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white">Explore companies</h1>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-cream">Explore companies</h1>
       <p className="mt-1 text-sm text-neutral-400">
         Open a profile for overview, people, culture & benefits, and every open role.
       </p>
@@ -55,7 +55,7 @@ export default function CompaniesPage() {
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search companies by name, industry, or keyword…"
         aria-label="Search companies"
-        className="mt-4 w-full rounded-lg border border-white/10 bg-panel px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60"
+        className="mt-4 w-full rounded-lg border border-white/10 bg-panel px-3.5 py-2.5 text-sm text-cream placeholder:text-neutral-500 outline-none focus:border-accent/60"
       />
       <p className="mt-3 text-xs text-neutral-500">
         {loading ? 'Loading…' : `${total} compan${total === 1 ? 'y' : 'ies'} found`}
