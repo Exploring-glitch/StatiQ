@@ -73,7 +73,7 @@ export default function ApplicantProfilePage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
-      <Link to={`/jobs/${jobId}/applicants`} className="text-sm text-neutral-400 hover:text-white">← All applicants</Link>
+      <Link to={`/jobs/${jobId}/applicants`} className="text-sm text-neutral-400 hover:text-accent">← All applicants</Link>
       {loading && <p className="mt-6 text-sm text-neutral-400">Loading profile…</p>}
       {error && <p className="mt-6 rounded-md bg-red-500/10 p-3 text-sm text-red-400">{error}</p>}
       {!loading && !error && !app && (
@@ -85,9 +85,9 @@ export default function ApplicantProfilePage() {
       {!loading && app && (
         <div className="mt-4 rounded-xl border border-white/10 bg-panel p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-bold text-white">{c.name || 'Candidate'}</h1>
+            <h1 className="text-xl font-bold text-cream">{c.name || 'Candidate'}</h1>
             {c.openToWork && (
-              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">● Open to work</span>
+              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">● Open to work</span>
             )}
             {app.mark && (
               <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${markBadge(app.mark)}`}>
@@ -150,9 +150,9 @@ export default function ApplicantProfilePage() {
 
           <div className="mt-5 flex flex-wrap gap-2 text-xs">
             {c.resumeUrl && <ResumeLink url={c.resumeUrl} name={c.resumeName} className="rounded-md border border-accent/40 px-3 py-1 text-accent hover:bg-accent/10">Résumé ↗</ResumeLink>}
-            {c.portfolioUrl && <a href={c.portfolioUrl} target="_blank" rel="noreferrer" className="rounded-md border border-white/15 px-3 py-1 text-white hover:border-accent">Portfolio ↗</a>}
-            {c.linkedinUrl && <a href={c.linkedinUrl} target="_blank" rel="noreferrer" className="rounded-md border border-white/15 px-3 py-1 text-white hover:border-accent">LinkedIn ↗</a>}
-            {c.githubUrl && <a href={c.githubUrl} target="_blank" rel="noreferrer" className="rounded-md border border-white/15 px-3 py-1 text-white hover:border-accent">GitHub ↗</a>}
+            {c.portfolioUrl && <a href={c.portfolioUrl} target="_blank" rel="noreferrer" className="rounded-md border border-white/15 px-3 py-1 text-cream hover:border-accent">Portfolio ↗</a>}
+            {c.linkedinUrl && <a href={c.linkedinUrl} target="_blank" rel="noreferrer" className="rounded-md border border-white/15 px-3 py-1 text-cream hover:border-accent">LinkedIn ↗</a>}
+            {c.githubUrl && <a href={c.githubUrl} target="_blank" rel="noreferrer" className="rounded-md border border-white/15 px-3 py-1 text-cream hover:border-accent">GitHub ↗</a>}
           </div>
 
           {app.coverNote && (
@@ -168,7 +168,7 @@ export default function ApplicantProfilePage() {
               id="applicant-page-status"
               value={app.status}
               onChange={(e) => setStatus(e.target.value)}
-              className="rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-white"
+              className="rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-cream"
             >
               {STAGES.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -180,7 +180,7 @@ export default function ApplicantProfilePage() {
               value={app.mark || ''}
               onChange={(e) => setMark(e.target.value)}
               title="Mark this candidate (only you see this)"
-              className="rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-white"
+              className="rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-cream"
             >
               {MARKS.map((m) => (
                 <option key={m.v} value={m.v}>{m.l}</option>

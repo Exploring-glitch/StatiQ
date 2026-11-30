@@ -98,10 +98,10 @@ export default function JobsManagePage() {
     <section className="mx-auto max-w-6xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Employer · Jobs</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-white">Jobs</h1>
+        <h1 className="text-3xl font-bold text-cream">Jobs</h1>
         <Link
           to="/post-job"
-          className="rounded-md bg-[#f4f4f5] px-3 py-1.5 text-sm font-semibold text-black hover:bg-neutral-300"
+          className="rounded-md btn-secondary px-3 py-1.5 text-sm font-semibold"
         >
           + Create new job
         </Link>
@@ -137,7 +137,7 @@ export default function JobsManagePage() {
           <button
             type="button"
             onClick={load}
-            className="mt-2 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accentHover"
+            className="mt-2 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accentHover"
           >
             Retry
           </button>
@@ -168,7 +168,7 @@ export default function JobsManagePage() {
                     </span>
                   )}
                   <div className="min-w-0">
-                  <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-white">
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-cream">
                     <span className="truncate">{j.title}</span>
                     <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${jobStatusBadge(j.status)}`}>
                       {jobStatusLabel(j.status)}
@@ -189,28 +189,28 @@ export default function JobsManagePage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Link to={`/jobs/${id}`} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white">View</Link>
-                  <Link to={`/post-job?edit=${id}`} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white hover:border-accent">Edit</Link>
-                  <Link to={`/jobs/${id}/applicants`} className="rounded-md bg-[#f4f4f5] px-3 py-1 text-xs font-semibold text-black hover:bg-neutral-300">
+                  <Link to={`/jobs/${id}`} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream">View</Link>
+                  <Link to={`/post-job?edit=${id}`} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream hover:border-accent">Edit</Link>
+                  <Link to={`/jobs/${id}/applicants`} className="rounded-md btn-secondary px-3 py-1 text-xs font-semibold">
                     Applicants →
                   </Link>
                   {j.status === 'draft' && (
-                    <button onClick={() => setStatus(j, 'open')} disabled={busy} className="rounded-md border border-emerald-500/40 px-3 py-1 text-xs text-emerald-400 hover:bg-emerald-500/10 disabled:opacity-60">
+                    <button onClick={() => setStatus(j, 'open')} disabled={busy} className="rounded-md border border-accent/40 px-3 py-1 text-xs text-accent hover:bg-accent/10 disabled:opacity-60">
                       {busy ? '…' : 'Publish'}
                     </button>
                   )}
                   {j.status === 'open' && (
-                    <button onClick={() => setStatus(j, 'draft')} disabled={busy} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white hover:border-accent disabled:opacity-60">
+                    <button onClick={() => setStatus(j, 'draft')} disabled={busy} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream hover:border-accent disabled:opacity-60">
                       {busy ? '…' : 'Unpublish'}
                     </button>
                   )}
                   {(j.status === 'open' || j.status === 'draft') && (
-                    <button onClick={() => setStatus(j, 'closed')} disabled={busy} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white hover:border-accent disabled:opacity-60">
+                    <button onClick={() => setStatus(j, 'closed')} disabled={busy} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream hover:border-accent disabled:opacity-60">
                       {busy ? '…' : 'Close'}
                     </button>
                   )}
                   {j.status === 'closed' && (
-                    <button onClick={() => setStatus(j, 'open')} disabled={busy} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white hover:border-accent disabled:opacity-60">
+                    <button onClick={() => setStatus(j, 'open')} disabled={busy} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream hover:border-accent disabled:opacity-60">
                       {busy ? '…' : 'Reopen'}
                     </button>
                   )}

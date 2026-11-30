@@ -61,7 +61,7 @@ export default function DashboardPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Employer dashboard</p>
-      <h1 className="mt-2 text-3xl font-bold text-white">
+      <h1 className="mt-2 text-3xl font-bold text-cream">
         {greetingFor()}, {firstName}
       </h1>
       {company?.name && (
@@ -74,7 +74,7 @@ export default function DashboardPage() {
             </span>
           )}
           <p className="text-sm text-neutral-400">
-            <Link to="/company/manage" className="font-semibold text-white hover:text-accent">
+            <Link to="/company/manage" className="font-semibold text-cream hover:text-accent">
               {company.name}
             </Link>
             {company.location ? ` · ${company.location}` : ''}
@@ -95,7 +95,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => setAttempt((a) => a + 1)}
-            className="mt-2 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accentHover"
+            className="mt-2 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accentHover"
           >
             Retry
           </button>
@@ -106,21 +106,21 @@ export default function DashboardPage() {
         <>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/10 bg-panel p-5">
-              <p className="text-2xl font-extrabold text-white">{activeJobs}</p>
+              <p className="text-2xl font-extrabold text-cream">{activeJobs}</p>
               <p className="text-xs text-neutral-500">Active jobs</p>
               <Link to="/jobs/manage" className="mt-2 block text-xs font-semibold text-accent hover:underline">
                 Manage jobs →
               </Link>
             </div>
             <div className="rounded-xl border border-white/10 bg-panel p-5">
-              <p className="text-2xl font-extrabold text-white">{totalApps}</p>
+              <p className="text-2xl font-extrabold text-cream">{totalApps}</p>
               <p className="text-xs text-neutral-500">Total applications</p>
               <Link to="/applicants" className="mt-2 block text-xs font-semibold text-accent hover:underline">
                 View applicants →
               </Link>
             </div>
             <div className="rounded-xl border border-white/10 bg-panel p-5">
-              <p className="text-2xl font-extrabold text-white">{totals.new ?? 0}</p>
+              <p className="text-2xl font-extrabold text-cream">{totals.new ?? 0}</p>
               <p className="text-xs text-neutral-500">New applications</p>
               <p className="mt-2 text-xs text-neutral-500">Untriaged · status “applied”</p>
             </div>
@@ -129,7 +129,7 @@ export default function DashboardPage() {
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
             <div className="rounded-xl border border-white/10 bg-panel p-5 lg:col-span-2">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-white">Recent applications</h2>
+                <h2 className="text-sm font-bold text-cream">Recent applications</h2>
                 <Link to="/applicants" className="text-xs font-semibold text-accent hover:underline">
                   All applicants →
                 </Link>
@@ -143,7 +143,7 @@ export default function DashboardPage() {
                   {recent.map((r) => (
                     <li key={r.id} className="flex items-center justify-between gap-3 py-2">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-white">
+                        <p className="truncate text-sm font-semibold text-cream">
                           {r.applicantName}
                           <span className="font-normal text-neutral-500"> — {r.jobTitle}</span>
                         </p>
@@ -153,7 +153,7 @@ export default function DashboardPage() {
                       </div>
                       <Link
                         to={`/jobs/${r.jobId}/applicants`}
-                        className="shrink-0 rounded-md border border-white/15 px-2.5 py-1 text-xs text-white hover:border-accent"
+                        className="shrink-0 rounded-md border border-white/15 px-2.5 py-1 text-xs text-cream hover:border-accent"
                       >
                         Review →
                       </Link>
@@ -163,16 +163,16 @@ export default function DashboardPage() {
               )}
             </div>
             <div className="h-fit space-y-3 rounded-xl border border-white/10 bg-panel p-5">
-              <h2 className="text-sm font-bold text-white">Quick actions</h2>
+              <h2 className="text-sm font-bold text-cream">Quick actions</h2>
               <Link
                 to="/post-job"
-                className="block rounded-lg bg-[#f4f4f5] px-3 py-2 text-center text-sm font-semibold text-black hover:bg-neutral-300"
+                className="block rounded-lg btn-secondary px-3 py-2 text-center text-sm font-semibold"
               >
                 + Post a new job
               </Link>
               <Link
                 to="/company/manage"
-                className="block rounded-lg border border-white/15 px-3 py-2 text-center text-sm font-semibold text-white hover:border-accent"
+                className="block rounded-lg border border-white/15 px-3 py-2 text-center text-sm font-semibold text-cream hover:border-accent"
               >
                 Company profile →
               </Link>
@@ -181,7 +181,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="mt-8 flex items-center justify-between">
-            <h2 className="text-xl font-bold text-white">Your roles</h2>
+            <h2 className="text-xl font-bold text-cream">Your roles</h2>
             <Link to="/jobs/manage" className="text-xs font-semibold text-accent hover:underline">
               Manage all →
             </Link>
@@ -206,7 +206,7 @@ export default function DashboardPage() {
                         </span>
                       )}
                       <div className="min-w-0">
-                      <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-white">
+                      <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-cream">
                         <span className="truncate">{j.title}</span>
                         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${jobStatusBadge(j.status)}`}>
                           {jobStatusLabel(j.status)}
@@ -219,8 +219,8 @@ export default function DashboardPage() {
                       </div>
                     </div>
                     <div className="flex shrink-0 gap-2">
-                      <Link to={`/jobs/${id}`} className="rounded-md border border-white/15 px-3 py-1 text-xs text-white">View</Link>
-                      <Link to={`/jobs/${id}/applicants`} className="rounded-md bg-[#f4f4f5] px-3 py-1 text-xs font-semibold text-black hover:bg-neutral-300">
+                      <Link to={`/jobs/${id}`} className="rounded-md border border-white/15 px-3 py-1 text-xs text-cream">View</Link>
+                      <Link to={`/jobs/${id}/applicants`} className="rounded-md btn-secondary px-3 py-1 text-xs font-semibold">
                         Applicants →
                       </Link>
                     </div>

@@ -157,13 +157,13 @@ export default function PostJobPage() {
     }
   };
 
-  const input = 'w-full rounded-md border border-white/10 bg-panel2 px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60';
+  const input = 'w-full rounded-md border border-white/10 bg-panel2 px-3 py-2 text-sm text-cream placeholder:text-neutral-500 outline-none focus:border-accent/60';
   const label = 'mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-500';
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Employer studio</p>
-      <h1 className="mt-2 text-3xl font-bold text-white">{editId ? 'Edit job' : 'Post a job — free.'}</h1>
+      <h1 className="mt-2 text-3xl font-bold text-cream">{editId ? 'Edit job' : 'Post a job — free.'}</h1>
       <p className="mt-2 text-sm text-neutral-400">
         {editId
           ? 'Update the role — changes go live immediately.'
@@ -318,18 +318,18 @@ export default function PostJobPage() {
           {!editLoaded ? (
             <p className="text-xs text-neutral-500">Loading role…</p>
           ) : (
-            <button type="submit" disabled={busy} className="w-full rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-semibold text-black hover:bg-neutral-300 disabled:opacity-60">
+            <button type="submit" disabled={busy} className="w-full rounded-md btn-gold px-4 py-2 text-sm font-semibold disabled:opacity-60">
               {busy ? (editId ? 'Saving…' : 'Posting…') : (editId ? 'Save changes →' : 'Post job →')}
             </button>
           )}
           {editId && (
-            <Link to="/jobs/manage" className="block text-center text-xs text-neutral-400 hover:text-white">
+            <Link to="/jobs/manage" className="block text-center text-xs text-neutral-400 hover:text-accent">
               ← Back to Jobs
             </Link>
           )}
         </form>
         <div className="h-fit rounded-xl border border-white/10 bg-panel p-6">
-          <h2 className="text-sm font-bold text-white">Your posted jobs</h2>
+          <h2 className="text-sm font-bold text-cream">Your posted jobs</h2>
           {mineError && (
             <p className="mt-2 rounded-md bg-red-500/10 p-2 text-xs text-red-400">
               {mineError}{' '}

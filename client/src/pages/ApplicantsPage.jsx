@@ -87,8 +87,8 @@ export default function ApplicantsPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10">
-      <Link to="/applicants" className="text-sm text-neutral-400 hover:text-white">← All applicants</Link>
-      <h1 className="mt-2 text-2xl font-bold text-white">Applicants{title ? ` — ${title}` : ''}</h1>
+      <Link to="/applicants" className="text-sm text-neutral-400 hover:text-accent">← All applicants</Link>
+      <h1 className="mt-2 text-2xl font-bold text-cream">Applicants{title ? ` — ${title}` : ''}</h1>
       {!loading && !error && apps.length > 0 && (
         <p className="mt-1 text-xs text-neutral-500" aria-live="polite">
           {apps.length} applicant{apps.length === 1 ? '' : 's'}
@@ -151,7 +151,7 @@ export default function ApplicantsPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-bold text-white">{c.name}</p>
+                    <p className="text-sm font-bold text-cream">{c.name}</p>
                     {a.createdAt && (
                       <span
                         className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-neutral-400"
@@ -166,7 +166,7 @@ export default function ApplicantsPage() {
                       </span>
                     )}
                     {c.openToWork && (
-                      <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">● Open to work</span>
+                      <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">● Open to work</span>
                     )}
                     {(c.experienceYears != null || c.experienceLevel) && (
                       <span className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-neutral-300">
@@ -231,7 +231,7 @@ export default function ApplicantsPage() {
                     id={`status-${a._id}`}
                     value={a.status}
                     onChange={(e) => setStatus(a._id, e.target.value)}
-                    className="rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-white"
+                    className="rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-cream"
                   >
                     {STAGES.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -243,7 +243,7 @@ export default function ApplicantsPage() {
                     value={a.mark || ''}
                     onChange={(e) => setMark(a._id, e.target.value)}
                     title="Mark this candidate (only you see this)"
-                    className="max-w-36 rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-white"
+                    className="max-w-36 rounded-md border border-white/10 bg-panel2 px-2 py-1 text-xs text-cream"
                   >
                     {MARKS.map((m) => (
                       <option key={m.v} value={m.v}>{m.l}</option>
