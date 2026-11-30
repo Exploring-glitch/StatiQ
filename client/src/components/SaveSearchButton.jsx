@@ -52,7 +52,7 @@ export default function SaveSearchButton({ getQuery, buttonClass }) {
       </button>
       {open && (
         <div className="absolute right-0 top-11 z-50 w-72 rounded-lg border border-white/10 bg-panel2 p-3 shadow-2xl">
-          <p className="text-xs font-bold text-white">Get notified on new matches</p>
+          <p className="text-xs font-bold text-cream">Get notified on new matches</p>
           {matchCount != null && <p className="mt-1 text-[11px] text-neutral-400">{matchCount} role{matchCount === 1 ? '' : 's'} match right now</p>}
           <input
             value={name}
@@ -62,10 +62,10 @@ export default function SaveSearchButton({ getQuery, buttonClass }) {
             className="mt-2 w-full rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60"
           />
           <div className="mt-2 flex gap-2">
-            <button type="button" onClick={() => setOpen(false)} className="flex-1 rounded-md border border-white/15 px-3 py-1.5 text-xs text-neutral-300">
+            <button type="button" onClick={() => setOpen(false)} className="flex-1 rounded-md border border-accent/25 px-3 py-1.5 text-xs text-neutral-300 hover:border-accent hover:text-accent">
               Cancel
             </button>
-            <button type="button" onClick={save} disabled={busy} className="flex-1 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accentHover disabled:opacity-60">
+            <button type="button" onClick={save} disabled={busy} className="flex-1 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accentHover disabled:opacity-60">
               {busy ? 'Saving…' : 'Save alert'}
             </button>
           </div>
