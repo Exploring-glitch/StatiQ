@@ -34,7 +34,7 @@ export function ToastProvider({ children }) {
             role="status"
             className={`pointer-events-auto flex items-start gap-2 rounded-lg border p-3 text-sm shadow-2xl ${
               t.variant === 'success'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                ? 'border-accent/30 bg-accent/10 text-accent'
                 : t.variant === 'error'
                   ? 'border-red-500/30 bg-red-500/10 text-red-300'
                   : 'border-white/10 bg-panel2 text-neutral-200'
