@@ -19,7 +19,7 @@ export default function CompanyCard({ company }) {
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-bold text-white group-hover:text-accent">{name}</span>
+        <span className="block truncate text-sm font-bold text-cream group-hover:text-accent">{name}</span>
         <span className="block truncate text-xs text-neutral-400">
           {(company?.bio || company?.tagline || company?.industry || 'View profile').slice(0, 90)}
         </span>

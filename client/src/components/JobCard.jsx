@@ -18,7 +18,7 @@ export default function JobCard({ job }) {
       <div className="flex items-center gap-3">
         <CompanyLogo logoUrl={job.logoUrl} name={job.company} className="h-10 w-10 rounded-md text-base" />
         <div>
-          <p className="text-sm font-bold text-white">
+          <p className="text-sm font-bold text-cream">
             <Link
               to={`/companies/${encodeURIComponent(job.companySlug || String(job.company || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'))}`}
               onClick={(e) => e.stopPropagation()}
@@ -37,7 +37,7 @@ export default function JobCard({ job }) {
           <span key={t} className="rounded-full border border-white/10 bg-panel2 px-2 py-0.5 text-xs text-neutral-300">{t}</span>
         ))}
       </div>
-      <p className="mt-3 text-sm font-semibold text-white">{job.role}</p>
+      <p className="mt-3 text-sm font-semibold text-cream">{job.role}</p>
       <p className="text-xs text-neutral-400">{job.meta}</p>
       <div className="mt-3 flex items-center justify-between">
         <span className="text-xs text-neutral-500">{job.note}</span>
@@ -45,12 +45,12 @@ export default function JobCard({ job }) {
           {!isEmployer && (
             <button
               onClick={() => { toggleSaved(job.id); setTick((t) => t + 1); }}
-              className={`rounded-md border px-3 py-1 text-xs ${saved ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 text-white hover:border-accent'}`}
+              className={`rounded-md border px-3 py-1 text-xs ${saved ? 'border-accent bg-accent/15 text-accent' : 'border-white/15 text-cream hover:border-accent'}`}
             >
               {saved ? 'Saved ✓' : 'Save'}
             </button>
           )}
-          <Link to={`/jobs/${job.id}`} className="rounded-md bg-[#f4f4f5] px-3 py-1 text-xs font-semibold text-black hover:bg-neutral-300">
+          <Link to={`/jobs/${job.id}`} className="rounded-md btn-secondary px-3 py-1 text-xs font-semibold">
             View role
           </Link>
           {isEmployer && (
