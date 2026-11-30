@@ -18,19 +18,19 @@ export default function ForCandidates() {
     nav(q.trim() ? `/jobs?q=${encodeURIComponent(q.trim())}` : '/jobs');
   };
   return (
-    <section id="candidates" className="border-y border-white/10 bg-[#0E1114]">
+    <section id="candidates" className="border-y border-white/10 bg-panel">
       <div className="mx-auto max-w-6xl px-4 py-14">
         <p className="text-xs font-semibold uppercase tracking-wide text-accent">For candidates</p>
-        <h2 className="mt-2 text-3xl font-bold text-white">Find work that matters.</h2>
+        <h2 className="mt-2 text-3xl font-bold text-cream">Find work that matters.</h2>
         <form onSubmit={submit} className="mt-4 flex max-w-xl flex-col gap-2 sm:flex-row">
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="Search startup roles"
-            className="w-full rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-white placeholder:text-neutral-500"
+            className="w-full rounded-md border border-white/10 bg-panel px-3 py-2 text-sm text-cream placeholder:text-neutral-500"
             placeholder="Show me Software Engineer roles hiring in San Francisco"
           />
-          <button type="submit" className="rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-semibold text-black hover:bg-neutral-300">
+          <button type="submit" className="rounded-md btn-secondary px-4 py-2 text-sm font-semibold">
             Search
           </button>
         </form>
@@ -45,13 +45,13 @@ export default function ForCandidates() {
             {points.map((p, i) => (
               <div key={i} className="rounded-xl border border-white/10 bg-panel p-5">
                 <p className="text-xs font-bold text-accent">0{i + 1}</p>
-                <p className="mt-1 text-sm font-bold text-white">{p.t}</p>
+                <p className="mt-1 text-sm font-bold text-cream">{p.t}</p>
                 <p className="mt-1 text-xs text-neutral-400">{p.d}</p>
               </div>
             ))}
             <div className="flex gap-3 sm:col-span-2">
-              <Link to="/signup/job" className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accentHover">Sign up for free →</Link>
-              <Link to="/for-job-seekers" className="rounded-md border border-white/15 px-4 py-2 text-sm text-white">Learn more</Link>
+              <Link to="/signup/job" className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-ink hover:bg-accentHover">Sign up for free →</Link>
+              <Link to="/for-job-seekers" className="rounded-md border border-accent/30 px-4 py-2 text-sm text-neutral-200 hover:border-accent hover:text-accent">Learn more</Link>
             </div>
           </div>
         </div>
