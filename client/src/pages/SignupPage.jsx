@@ -8,7 +8,7 @@ export default function SignupPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           Free to join
         </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Join StatiQ.</h1>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">Join StatiQ.</h1>
         <p className="mx-auto mt-2 max-w-md text-sm text-neutral-400">
           One platform, two doors. Pick yours — set up in under two minutes.
         </p>
@@ -27,7 +27,7 @@ export default function SignupPage() {
               Free forever
             </span>
           </div>
-          <p className="mt-4 text-lg font-bold text-white">
+          <p className="mt-4 text-lg font-bold text-cream">
             I&apos;m looking for a job{' '}
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </p>
@@ -43,14 +43,14 @@ export default function SignupPage() {
           className="group rounded-2xl border border-white/10 bg-panel p-6 transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10 focus-visible:outline-2 focus-visible:outline-accent"
         >
           <div className="flex items-center justify-between">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/15 text-xl" aria-hidden="true">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-xl" aria-hidden="true">
               ◈
             </span>
-            <span className="rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+            <span className="rounded-full bg-accent/15 px-2.5 py-1 text-[11px] font-semibold text-accent">
               Post free
             </span>
           </div>
-          <p className="mt-4 text-lg font-bold text-white">
+          <p className="mt-4 text-lg font-bold text-cream">
             I&apos;m looking to hire{' '}
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </p>

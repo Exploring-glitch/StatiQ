@@ -12,7 +12,7 @@ export default function LoginPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           Secure sign-in
         </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Welcome back.</h1>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">Welcome back.</h1>
         <p className="mx-auto mt-2 max-w-md text-sm text-neutral-400">
           Choose how you use StatiQ to continue — your workspace picks up right where you left off.
         </p>
@@ -29,7 +29,7 @@ export default function LoginPage() {
             </span>
             <span className="text-xs font-semibold uppercase tracking-wide text-accent">Job seekers</span>
           </div>
-          <p className="mt-4 text-lg font-bold text-white">
+          <p className="mt-4 text-lg font-bold text-cream">
             Log in to find work{' '}
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </p>
@@ -45,12 +45,12 @@ export default function LoginPage() {
           className="group rounded-2xl border border-white/10 bg-panel p-6 transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10 focus-visible:outline-2 focus-visible:outline-accent"
         >
           <div className="flex items-center justify-between">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/15 text-xl" aria-hidden="true">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-xl" aria-hidden="true">
               ◈
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Employers</span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-accent">Employers</span>
           </div>
-          <p className="mt-4 text-lg font-bold text-white">
+          <p className="mt-4 text-lg font-bold text-cream">
             Log in to hire{' '}
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </p>
