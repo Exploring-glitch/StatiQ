@@ -12,7 +12,7 @@ export const greetingFor = (date = new Date()) => {
 
 // Job lifecycle meta. `draft` is employer-only (never on the public board).
 export const JOB_STATUS = {
-  open: { label: 'Active', badge: 'bg-emerald-500/15 text-emerald-400' },
+  open: { label: 'Active', badge: 'bg-accent/15 text-accent' },
   draft: { label: 'Draft', badge: 'bg-amber-500/15 text-amber-400' },
   closed: { label: 'Closed', badge: 'bg-red-500/15 text-red-400' },
 };
