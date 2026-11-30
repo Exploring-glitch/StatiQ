@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/Toast';
 
 const card = 'rounded-xl border border-white/10 bg-panel p-5 sm:p-6';
-const input = 'w-full rounded-md border border-white/10 bg-panel2 px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60';
+const input = 'w-full rounded-md border border-white/10 bg-panel2 px-3 py-2 text-sm text-cream placeholder:text-neutral-500 outline-none focus:border-accent/60';
 
 // Employer + seeker account settings: account facts, password rotation,
 // notification inbox access, company settings shortcut (employers) and logout.
@@ -40,11 +40,11 @@ export default function SettingsPage() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent">Settings</p>
-      <h1 className="mt-2 text-3xl font-bold text-white">Account settings</h1>
+      <h1 className="mt-2 text-3xl font-bold text-cream">Account settings</h1>
       <p className="mt-1 text-sm text-neutral-400">Signed in as {user?.email} · {user?.role}</p>
 
       <div className={`${card} mt-6`}>
-        <h2 className="text-sm font-bold text-white">Account</h2>
+        <h2 className="text-sm font-bold text-cream">Account</h2>
         <p className="mt-1 text-xs text-neutral-500">Personal details live on your profile — this is just the facts.</p>
         <dl className="mt-3 space-y-2 text-sm">
           {[
@@ -65,11 +65,11 @@ export default function SettingsPage() {
 
       {isEmployer && (
         <div className={`${card} mt-4`}>
-          <h2 className="text-sm font-bold text-white">Company settings</h2>
+          <h2 className="text-sm font-bold text-cream">Company settings</h2>
           <p className="mt-1 text-xs text-neutral-500">Logo, mission, socials, culture — everything seekers see.</p>
           <Link
             to="/company/manage"
-            className="mt-3 inline-block rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent"
+            className="mt-3 inline-block rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent"
           >
             Manage company profile →
           </Link>
@@ -77,20 +77,20 @@ export default function SettingsPage() {
       )}
 
       <div className={`${card} mt-4`}>
-        <h2 className="text-sm font-bold text-white">Notifications</h2>
+        <h2 className="text-sm font-bold text-cream">Notifications</h2>
         <p className="mt-1 text-xs text-neutral-500">
           {isEmployer ? 'New applicants and hiring updates land here.' : 'Matches and application updates land here.'}
         </p>
         <Link
           to="/notifications"
-          className="mt-3 inline-block rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent"
+          className="mt-3 inline-block rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent"
         >
           Open inbox →
         </Link>
       </div>
 
       <div className={`${card} mt-4`}>
-        <h2 className="text-sm font-bold text-white">Security</h2>
+        <h2 className="text-sm font-bold text-cream">Security</h2>
         <p className="mt-1 text-xs text-neutral-500">Rotate your password — 8+ characters.</p>
         <form onSubmit={rotatePassword} className="mt-3 grid gap-3 sm:grid-cols-2">
           <input
@@ -104,7 +104,7 @@ export default function SettingsPage() {
           <div className="sm:col-span-2">
             <button
               type="submit" disabled={busy}
-              className="rounded-md bg-accent px-4 py-2 text-xs font-semibold text-white hover:bg-accentHover disabled:opacity-60"
+              className="rounded-md bg-accent px-4 py-2 text-xs font-semibold text-ink hover:bg-accentHover disabled:opacity-60"
             >
               {busy ? 'Updating…' : 'Update password'}
             </button>
@@ -114,7 +114,7 @@ export default function SettingsPage() {
       </div>
 
       <div className={`${card} mt-4`}>
-        <h2 className="text-sm font-bold text-white">Session</h2>
+        <h2 className="text-sm font-bold text-cream">Session</h2>
         <Link to="/logout" className="mt-3 inline-block rounded-md border border-red-500/30 px-3 py-1.5 text-xs text-red-400 hover:bg-red-500/10">
           Log out →
         </Link>

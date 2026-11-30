@@ -58,7 +58,7 @@ const ETHNICITIES = [
   { v: 'prefer-not-to-say', l: 'Prefer not to say' },
 ];
 
-const input = 'w-full rounded-md border border-white/10 bg-panel2 px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-accent/60';
+const input = 'w-full rounded-md border border-white/10 bg-panel2 px-3 py-2 text-sm text-cream placeholder:text-neutral-500 outline-none focus:border-accent/60';
 const label = 'mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-400';
 const card = 'rounded-xl border border-white/10 bg-panel p-5 sm:p-6';
 const chipOn = 'rounded-full border border-accent bg-accent/15 px-3 py-1 text-xs font-medium text-accent cursor-pointer';
@@ -165,7 +165,7 @@ function SecHead({ title, sub, isEditing, busy, msg, onEdit, onCancel, onSave })
     <div>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-bold text-white">{title}</h2>
+          <h2 className="text-sm font-bold text-cream">{title}</h2>
           {sub && <p className="text-xs text-neutral-500">{sub}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -174,12 +174,12 @@ function SecHead({ title, sub, isEditing, busy, msg, onEdit, onCancel, onSave })
               <button type="button" onClick={onCancel} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-neutral-300 hover:border-accent">
                 Cancel
               </button>
-              <button type="button" onClick={onSave} disabled={busy} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accentHover disabled:opacity-60">
+              <button type="button" onClick={onSave} disabled={busy} className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accentHover disabled:opacity-60">
                 {busy ? 'Saving…' : 'Save'}
               </button>
             </>
           ) : (
-            <button type="button" onClick={onEdit} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent">
+            <button type="button" onClick={onEdit} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent">
               Edit
             </button>
           )}
@@ -190,7 +190,7 @@ function SecHead({ title, sub, isEditing, busy, msg, onEdit, onCancel, onSave })
           className={`mt-2 rounded-md border p-2 text-xs ${
             msg.error
               ? 'border-red-500/30 bg-red-500/10 text-red-400'
-              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+              : 'border-accent/30 bg-accent/10 text-accent'
           }`}
         >
           {msg.error ? msg.text : `✓ ${msg.text}`}
@@ -662,7 +662,7 @@ export default function ProfilePage() {
             <span className="text-[11px] text-neutral-600">Add photo</span>
           )}
           {secMsg.__avatar?.text && (
-            <p className={`text-[11px] ${secMsg.__avatar.error ? 'text-red-400' : 'text-emerald-400'}`}>
+            <p className={`text-[11px] ${secMsg.__avatar.error ? 'text-red-400' : 'text-accent'}`}>
               {secMsg.__avatar.error ? secMsg.__avatar.text : `✓ ${secMsg.__avatar.text}`}
             </p>
           )}
@@ -676,10 +676,10 @@ export default function ProfilePage() {
         />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="truncate text-2xl font-bold text-white">{user?.name}</h1>
+            <h1 className="truncate text-2xl font-bold text-cream">{user?.name}</h1>
             <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">{user?.role}</span>
             {!isEmployer && form.openToWork && (
-              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-400">
+              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
                 ● Open to work
               </span>
             )}
@@ -691,13 +691,13 @@ export default function ProfilePage() {
         <div className="w-full sm:w-64">
           <div className="flex items-center justify-between text-xs text-neutral-400">
             <span>Profile strength</span>
-            <span className={completion >= 80 ? 'text-emerald-400' : completion >= 50 ? 'text-amber-400' : 'text-accent'}>
+            <span className={completion >= 80 ? 'text-accent' : completion >= 50 ? 'text-amber-400' : 'text-accent'}>
               {completion}%
             </span>
           </div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-panel2">
             <div
-              className={`h-full rounded-full transition-all ${completion >= 80 ? 'bg-emerald-500' : completion >= 50 ? 'bg-amber-500' : 'bg-accent'}`}
+              className={`h-full rounded-full transition-all ${completion >= 80 ? 'bg-accent' : completion >= 50 ? 'bg-amber-500' : 'bg-accent'}`}
               style={{ width: `${completion}%` }}
             />
           </div>
@@ -719,7 +719,7 @@ export default function ProfilePage() {
                 className="mb-3 flex items-center justify-between rounded-lg border border-accent/30 bg-accent/5 px-3 py-2 text-xs hover:border-accent"
               >
                 <span className="text-neutral-400">
-                  Manages <span className="font-bold text-white">{managedCompany?.name || user?.company}</span>
+                  Manages <span className="font-bold text-cream">{managedCompany?.name || user?.company}</span>
                 </span>
                 <span className="font-semibold text-accent">Company profile →</span>
               </Link>
@@ -869,7 +869,7 @@ export default function ProfilePage() {
                   {form.workExperiences.map((w, i) => (
                     <div key={i} className="rounded-lg border border-white/10 bg-panel2 p-4">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-white">Role {i + 1}</p>
+                        <p className="text-xs font-bold text-cream">Role {i + 1}</p>
                         <button type="button" onClick={() => removeExp(i)} className="text-xs text-neutral-500 hover:text-red-400">
                           Remove
                         </button>
@@ -881,7 +881,7 @@ export default function ProfilePage() {
                         <div><span className={label}>End date</span><input type="month" value={w.endDate} disabled={w.current} onChange={(e) => setExp(i, 'endDate', e.target.value)} className={`${input} disabled:opacity-40`} /></div>
                       </div>
                       <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs text-neutral-300">
-                        <input type="checkbox" checked={w.current} onChange={() => toggleCurrent(i)} className="h-4 w-4 accent-[#6366F1]" />
+                        <input type="checkbox" checked={w.current} onChange={() => toggleCurrent(i)} className="h-4 w-4 accent-accent" />
                         I currently work here
                       </label>
                       <div className="mt-3">
@@ -905,7 +905,7 @@ export default function ProfilePage() {
                       <div className="mt-2 space-y-2">
                         {form.workExperiences.map((w, i) => (
                           <div key={i} className="rounded-lg border border-white/10 bg-panel2 p-3">
-                            <p className="text-sm font-semibold text-white">
+                            <p className="text-sm font-semibold text-cream">
                               {[w.title, w.company].filter(Boolean).join(' @ ') || `Role ${i + 1}`}
                             </p>
                             {(w.startDate || w.endDate || w.current) && (
@@ -973,8 +973,8 @@ export default function ProfilePage() {
                   <>
                     <label className="mt-4 flex cursor-pointer items-center gap-2 text-xs text-neutral-300">
                       <button type="button" onClick={() => setForm({ ...form, openToWork: !form.openToWork })}
-                        className={`relative h-5 w-9 rounded-full transition ${form.openToWork ? 'bg-emerald-500' : 'bg-neutral-600'}`}>
-                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#f4f4f5] transition-all ${form.openToWork ? 'left-4' : 'left-0.5'}`} />
+                        className={`relative h-5 w-9 rounded-full transition ${form.openToWork ? 'bg-accent' : 'bg-neutral-600'}`}>
+                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-cream transition-all ${form.openToWork ? 'left-4' : 'left-0.5'}`} />
                       </button>
                       Open to work
                     </label>
@@ -1040,7 +1040,7 @@ export default function ProfilePage() {
                       <div className="flex flex-wrap items-center gap-2 rounded-md border border-white/10 bg-panel2 px-3 py-2">
                         <span className="flex h-8 w-8 items-center justify-center rounded bg-accent/15 text-sm font-bold text-accent">PDF</span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-white">
+                          <p className="truncate text-sm font-medium text-cream">
                             {isUploadedResume ? (resumeName || 'resume') : form.resumeUrl}
                           </p>
                           {isUploadedResume ? (
@@ -1062,7 +1062,7 @@ export default function ProfilePage() {
                           type="button"
                           disabled={uploadBusy}
                           onClick={() => fileInput.current?.click()}
-                          className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white hover:border-accent disabled:opacity-60"
+                          className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-cream hover:border-accent disabled:opacity-60"
                         >
                           {uploadBusy ? 'Working…' : 'Replace'}
                         </button>
@@ -1086,12 +1086,12 @@ export default function ProfilePage() {
                       </button>
                     )}
                     {secMsg.__resume?.text && (
-                      <p className={`mt-1 text-xs ${secMsg.__resume.error ? 'text-red-400' : 'text-emerald-400'}`}>
+                      <p className={`mt-1 text-xs ${secMsg.__resume.error ? 'text-red-400' : 'text-accent'}`}>
                         {secMsg.__resume.error ? secMsg.__resume.text : `✓ ${secMsg.__resume.text}`}
                       </p>
                     )}
                     <details className="mt-2">
-                      <summary className="cursor-pointer text-xs text-neutral-500 hover:text-white">
+                      <summary className="cursor-pointer text-xs text-neutral-500 hover:text-accent">
                         …or paste a résumé link instead
                       </summary>
                       <input
@@ -1163,7 +1163,7 @@ export default function ProfilePage() {
                 )}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-white">{form.name || 'Your name'}</p>
+                <p className="truncate text-sm font-bold text-cream">{form.name || 'Your name'}</p>
                 <p className="truncate text-xs text-neutral-400">{form.title || 'Headline'}</p>
               </div>
             </div>
@@ -1213,10 +1213,10 @@ export default function ProfilePage() {
           {!isEmployer && (
             <div className="rounded-xl border border-white/10 bg-panel p-5 text-xs text-neutral-400">
               {isComplete ? (
-                <p className="font-bold text-emerald-400">✓ All set — your profile is complete and ready to get discovered.</p>
+                <p className="font-bold text-accent">✓ All set — your profile is complete and ready to get discovered.</p>
               ) : (
                 <>
-                  <p className="font-bold text-white">Missing for better matches:</p>
+                  <p className="font-bold text-cream">Missing for better matches:</p>
                   <ul className="mt-2 list-disc space-y-1 pl-4">
                     {missing.map((tip) => (
                       <li key={tip}>{tip}</li>

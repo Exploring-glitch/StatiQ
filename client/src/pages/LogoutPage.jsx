@@ -50,12 +50,12 @@ export default function LogoutPage() {
             )}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-[15px] font-semibold text-white">{user?.name || 'Your account'}</p>
+            <p className="truncate text-[15px] font-semibold text-cream">{user?.name || 'Your account'}</p>
             {user?.email && <p className="truncate text-[13px] text-neutral-400">{user.email}</p>}
           </div>
         </div>
 
-        <h1 id="logout-title" className="mt-5 text-[18px] font-semibold tracking-tight text-white">
+        <h1 id="logout-title" className="mt-5 text-[18px] font-semibold tracking-tight text-cream">
           Log out of StatiQ?
         </h1>
         <p id="logout-desc" className="mt-1.5 text-[14px] leading-relaxed text-neutral-400">
@@ -67,14 +67,14 @@ export default function LogoutPage() {
             type="button"
             onClick={cancel}
             autoFocus
-            className="flex-1 rounded-md border border-white/15 px-4 py-2.5 text-sm font-medium text-white hover:border-accent hover:text-white"
+            className="flex-1 rounded-md border border-white/15 px-4 py-2.5 text-sm font-medium text-cream hover:border-accent hover:text-accent"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={confirm}
-            className="flex-1 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accentHover"
+            className="flex-1 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-ink hover:bg-accentHover"
           >
             Log out
           </button>
