@@ -226,7 +226,7 @@ export default function BulletEditor({
           type="button"
           onClick={add}
           disabled={!draft.trim() || full}
-          className="shrink-0 rounded-md bg-accent px-4 text-sm font-semibold text-white hover:bg-accentHover disabled:opacity-40"
+          className="shrink-0 rounded-md bg-accent px-4 text-sm font-semibold text-ink hover:bg-accentHover disabled:opacity-40"
         >
           Add
         </button>
@@ -310,7 +310,7 @@ export default function BulletEditor({
               onClick={saveComposer}
               disabled={!composer.heading.trim() || composerFull}
               title={composerFull ? `Only ${max - total} more lines fit (30 max)` : 'Save this headed group'}
-              className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accentHover disabled:opacity-40"
+              className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accentHover disabled:opacity-40"
             >
               Save group
             </button>
