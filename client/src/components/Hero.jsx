@@ -6,7 +6,7 @@ export default function Hero() {
       <p className="mb-3 inline-block rounded-full border border-white/10 bg-panel px-3 py-1 text-xs text-neutral-400">
         Interview booked · just now &nbsp;·&nbsp; Chime · 38 applicants
       </p>
-      <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-base md:text-5xl">
+      <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-cream md:text-5xl">
         Find your next teammate, not just another résumé.
       </h1>
       <p className="mx-auto mt-3 max-w-2xl text-sm font-semibold text-accent">
@@ -19,7 +19,7 @@ export default function Hero() {
       <div className="mt-8 grid gap-4 text-left md:grid-cols-2">
         <div className="rounded-xl border border-white/10 bg-panel p-6">
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">For companies</p>
-          <h2 className="mt-2 text-2xl font-bold text-base">Find your next hire.</h2>
+          <h2 className="mt-2 text-2xl font-bold text-cream">Find your next hire.</h2>
           <p className="mt-2 text-sm text-neutral-400">
             Post jobs free, deploy AI sourcing agents, or hand it to an Autopilot recruiter.
           </p>
@@ -32,7 +32,7 @@ export default function Hero() {
         </div>
         <div className="rounded-xl border border-white/10 bg-panel p-6">
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">For candidates</p>
-          <h2 className="mt-2 text-2xl font-bold text-base">Find your next job.</h2>
+          <h2 className="mt-2 text-2xl font-bold text-cream">Find your next job.</h2>
           <p className="mt-2 text-sm text-neutral-400">
             Apply directly to founders and hiring managers at 27,000+ startups building what&apos;s next.
           </p>
