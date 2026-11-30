@@ -6,7 +6,7 @@ import NotificationBell from './NotificationBell';
 
 const link = ({ isActive }) =>
   `rounded-full px-3 py-1.5 text-sm transition ${
-    isActive ? 'bg-accent font-semibold text-white' : 'text-neutral-400 hover:text-white'
+    isActive ? 'bg-accent font-semibold text-ink' : 'text-neutral-400 hover:text-accent'
   }`;
 
 // ── Job-seeker shell header: job-board style top nav ──
@@ -33,10 +33,10 @@ export default function SeekerNavbar() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
         <div className="flex items-center gap-4">
-          <Link to="/jobs" className="text-xl font-extrabold tracking-tight text-white">
+          <Link to="/jobs" className="text-xl font-extrabold tracking-tight text-cream">
             Stati<span className="text-accent">Q</span>
           </Link>
-          <span className="hidden rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 lg:inline">
+          <span className="hidden rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent lg:inline">
             ● For job seekers
           </span>
         </div>
@@ -56,7 +56,7 @@ export default function SeekerNavbar() {
             onClick={() => setMenu(!menu)}
             aria-haspopup="menu"
             aria-expanded={menu}
-            className="flex items-center gap-2 rounded-full border border-white/15 py-1 pl-1 pr-3 text-sm text-white hover:border-accent"
+            className="flex items-center gap-2 rounded-full border border-accent/30 py-1 pl-1 pr-3 text-sm text-neutral-200 hover:border-accent hover:text-accent"
           >
             <span className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-accent/20 text-xs font-bold text-accent">
               {user?.avatarUrl ? (
@@ -65,7 +65,7 @@ export default function SeekerNavbar() {
                 (user?.name || '?').charAt(0).toUpperCase()
               )}
               {user?.openToWork !== false && (
-                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink bg-emerald-500" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink bg-accent" />
               )}
             </span>
             {user?.name?.split(' ')[0] || 'Profile'}
@@ -73,16 +73,16 @@ export default function SeekerNavbar() {
           </button>
           {menu && (
             <div role="menu" className="absolute right-0 top-10 w-44 rounded-lg border border-white/10 bg-panel2 p-1 shadow-2xl">
-              <Link role="menuitem" to="/profile" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-200 hover:bg-white/5 hover:text-white">Profile</Link>
-              <Link role="menuitem" to="/alerts" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-200 hover:bg-white/5 hover:text-white">Job alerts</Link>
-              <Link role="menuitem" to="/notifications" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-200 hover:bg-white/5 hover:text-white">Notifications</Link>
-              <Link role="menuitem" to="/logout" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-400 hover:bg-white/5 hover:text-white">Log out</Link>
+              <Link role="menuitem" to="/profile" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-200 hover:bg-accent/10 hover:text-accent">Profile</Link>
+              <Link role="menuitem" to="/alerts" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-200 hover:bg-accent/10 hover:text-accent">Job alerts</Link>
+              <Link role="menuitem" to="/notifications" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-200 hover:bg-accent/10 hover:text-accent">Notifications</Link>
+              <Link role="menuitem" to="/logout" onClick={() => setMenu(false)} className="block rounded-md px-3 py-2 text-sm text-neutral-400 hover:bg-accent/10 hover:text-accent">Log out</Link>
             </div>
           )}
         </div>
 
         <button
-          className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-white md:hidden"
+          className="rounded-md border border-accent/30 px-3 py-1.5 text-sm text-neutral-200 md:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -92,7 +92,7 @@ export default function SeekerNavbar() {
 
       {open && (
         <div className="space-y-2 border-t border-white/10 bg-ink px-4 py-4 text-sm md:hidden">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-400">For job seekers</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">For job seekers</p>
           <NavLink to="/jobs" end onClick={() => setOpen(false)} className="block text-neutral-200">Find jobs</NavLink>
           <NavLink to="/companies" onClick={() => setOpen(false)} className="block text-neutral-200">Companies</NavLink>
           <NavLink to="/my-applications" onClick={() => setOpen(false)} className="block text-neutral-200">My applications</NavLink>
