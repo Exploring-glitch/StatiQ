@@ -3,7 +3,7 @@ import { logos } from '../data/mock';
 export default function LogoMarquee() {
   const row = [...logos, ...logos];
   return (
-    <section className="border-y border-white/10 bg-[#0E1114] py-8">
+    <section className="border-y border-white/10 bg-panel py-8">
       <p className="text-center text-sm text-neutral-400">
         The teams building what&apos;s next hire on <span className="font-semibold text-white">StatiQ</span>.
       </p>
